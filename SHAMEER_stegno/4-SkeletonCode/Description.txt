@@ -1,0 +1,192 @@
+                      I M A G E   S T E G A N O G R A P H Y   I N   C
+
+
+NAME      : SK SHAMEER.
+BATCH ID  : 25021-121.                   
+
+
+🔹PROJECT DESCRIPTION :
+
+
+
+1. Introduction
+
+-->  Steganography is the process of hiding secret data within another file, message, or image so that the presence of the information is not visible to others.
+
+-->  Unlike cryptography (which scrambles data into unreadable form), steganography conceals the very existence of the data, ensuring privacy and secrecy.
+
+--> In this project, we use Image Steganography to embed a secret text file inside a BMP (Bitmap) image file using Least Significant Bit (LSB) technique.
+
+--> The encoded image (called stego image) looks visually identical to the original but secretly contains hidden data.
+
+
+
+
+2.PROJECT OBJECTIVE :
+
+** The main objectives of this project are:
+
+--> To develop a C program that can hide secret data (like a .txt file) inside an image (.bmp) without noticeably changing the image.
+
+--> To retrieve (decode) the secret data back from the stego image accurately.
+
+--> To understand and implement file handling, bitwise operations, and data encoding/decoding techniques.
+
+--> To enhance information security using an additional layer of hidden communication.
+
+
+
+
+3.PRINCIPLE OF OPERATION(LSB Technique) :
+
+--> The Least Significant Bit (LSB) of a pixel’s color value (Red, Green, or Blue channel) is altered to store bits of the secret data.
+    Because the LSB affects color intensity very slightly, this change is imperceptible to the human eye.
+
+    ** For example:
+
+        Original pixel byte (binary):  11001100
+        Secret bit to encode:           1
+        After encoding:                 11001101
+
+--> The color visually remains the same, but it now hides one bit of information.
+
+
+
+
+4.WORKING PROCESS :
+
+** The project consists of two main parts:
+
+
+A. Encoding Process :
+
+    * Read the Source BMP image file.
+
+    * Read the Secret file (text file) to be hidden.
+
+    * Embed Magic String (#*) – a predefined pattern to identify encoded images.
+
+    * Encode File Extension, File Size, and File Data into image pixels.
+
+    * Write all encoded data into a new BMP file called stego.bmp.
+
+
+B. Decoding Process :
+
+    * Read the stego image (stego.bmp).
+
+    * Verify Magic String to confirm hidden data exists.
+
+    * Extract the File Extension, File Size, and File Data.
+
+    * Recreate the original secret file (decoded_secret.txt or any original name).
+
+
+
+
+5.INPUT AND OUTPUT FILES :
+
+ Process	            Input Files	                      Output Files
+
+ Encoding	      beautiful.bmp, secret.txt	                stego.bmp
+ Decoding	            stego.bmp	                    decoded_secret.txt
+
+
+
+
+6.COMMAND EXAMPLES :
+
+-->> # Encoding
+     ./a.out -e beautiful.bmp secret.txt
+
+-->> # Decoding
+     ./a.out -d stego.bmp decoded_secret.txt
+
+
+
+
+6.FILE STRUCTURES :
+
+        File	                                       Purpose
+
+      encode.c	            <-->               Implements encoding logic
+      decode.c	            <-->               Implements decoding logic
+      common.c	            <-->               Common helper functions
+      types.h	            <-->               Defines Status and data types
+      encode.h	            <-->               Function declarations for encoding
+      decode.h	            <-->               Function declarations for decoding
+      Makefile	            <-->               For building the project easily
+
+
+
+
+7.KEY FUNCTIONS USED :
+
+Function	                                         Description
+
+open_files()	                 <-->           Opens source, secret, and output files
+check_capacity()	             <-->           Verifies if the image can hold secret data
+encode_magic_string()	         <-->           Embeds unique marker to detect hidden data
+encode_secret_file_extn()	     <-->           Encodes file extension
+encode_secret_file_size()	     <-->           Encodes file size
+encode_secret_file_data()	     <-->           Embeds actual secret content
+do_encoding()	                 <-->           Controls all encoding operations
+do_decoding()	                 <-->           Controls all decoding operations
+
+
+
+
+8.FEATURES :
+
+-->>  Supports .bmp image files (24-bit).
+
+-->>  Preserves image appearance (no visible change).
+
+-->>  Works for text or binary files.
+
+-->>  File-based modular structure.
+
+-->>  Error handling for invalid inputs or missing files.
+
+
+
+
+9.DATA FLOW :
+
+          Stego Image (.bmp)
+                   ↓
+          Skip Header (54 bytes)
+                   ↓
+          Decode Magic String (#*)
+                   ↓
+          Decode Extension Size (e.g., 4)
+                   ↓
+          Decode Extension (.txt)
+                   ↓
+          Decode File Size (e.g., 120 bytes)
+                   ↓
+          Decode Secret Data
+                   ↓
+          Output File → decoded_secret.txt
+
+
+
+
+10.APPLICATIONS :
+
+       **  Secure message transmission.
+
+       **  Digital watermarking and copyright protection.
+
+       **  Concealed storage of sensitive data.
+
+       **  Military and intelligence communication.
+
+
+
+
+11.CONCLUSION :
+
+-->>  This steganography project demonstrates how information can be securely hidden within digital images using simple bit manipulation techniques in C.
+-->>  The resulting stego image looks identical to the original image to the naked eye, proving the effectiveness of the LSB-based data hiding approach.
+-->>  Through this project, concepts of file I/O, bitwise operations, data encoding, and information security are practically applied and understood.
